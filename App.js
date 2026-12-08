@@ -15,7 +15,7 @@ export default function App() {
   const [items, setItems] = useState([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Load saved inventory when the app opens.
+  // Load saved inventory when the app opens. T
   useEffect(() => {
     async function loadItems() {
       try {
