@@ -58,7 +58,7 @@ export default function ItemListScreen({ navigation, route, items}) {
 
       <TouchableOpacity
         style={styles.addButton}
-        onPress={() => navigation.navigate('AddItem')}
+        onPress={() => navigation.navigate('AddItem', { category })}
       >
         <Text style={styles.addButtonText}>+ Add Item</Text>
       </TouchableOpacity>

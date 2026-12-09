@@ -4,9 +4,11 @@ import { searchFoodPhoto } from '../unsplash';
 import QuantitySelector from '../components/QuantitySelector';
 import { formatDateInput, isValidDate } from '../utils/date';
 
-export default function AddItemScreen({ navigation, addItem }) {
+export default function AddItemScreen({ navigation, route, addItem }) {
   const [name, setName] = useState('');
-  const [category, setCategory] = useState('Fridge');
+  const [category, setCategory] = useState(
+    route?.params?.category || 'Fridge'
+  );
   const [quantity, setQuantity] = useState('');
   const [unit, setUnit] = useState('pieces');
   const [expiration, setExpiration] = useState('');
@@ -58,8 +60,18 @@ export default function AddItemScreen({ navigation, addItem }) {
       ...(photo || {}),
     });
 
+    setName('');
+    setQuantity('');
+    setUnit('pieces');
+    setExpiration('');
     setSaving(false);
-    navigation.navigate('Home');
+
+    const routeNames = navigation.getState?.()?.routeNames || [];
+    if (routeNames.includes('Home') && typeof navigation.replace === 'function') {
+      navigation.replace('Home');
+    } else {
+      navigation.navigate('Main', { screen: 'Home' });
+    }
   }
 
   return (

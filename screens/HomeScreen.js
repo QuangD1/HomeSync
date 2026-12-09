@@ -81,13 +81,6 @@ export default function HomeScreen({ navigation, items }) {
           <Text style={styles.emptyText}>No food items found.</Text>
         )}
       </ScrollView>
-
-      <TouchableOpacity
-        style={styles.addButton}
-        onPress={() => navigation.navigate('AddItem')}
-      >
-        <Text style={styles.addButtonText}>+</Text>
-      </TouchableOpacity>
     </View>
   );
 }
@@ -189,21 +182,5 @@ const styles = StyleSheet.create({
     color: '#777',
     textAlign: 'center',
     marginTop: 20,
-  },
-  addButton: {
-    position: 'absolute',
-    right: 25,
-    bottom: 25,
-    backgroundColor: '#39764A',
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    justifyContent: 'center',
-    alignItems: 'center',
-    elevation: 5,
-  },
-  addButtonText: {
-    color: 'white',
-    fontSize: 35,
   },
 });
