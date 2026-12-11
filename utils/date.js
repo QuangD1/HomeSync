@@ -56,3 +56,13 @@ export function getExpirationDate(value) {
 
   return new Date(9999, 11, 31);
 }
+
+//Returns if the item is expired or not
+export function isExpired(value) {
+    const expirationDate = getExpirationDate(value);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    return expirationDate < today;
+}

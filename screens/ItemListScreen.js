@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, Image } from 'react-native';
-import { getExpirationDate } from '../utils/date';
+import { getExpirationDate, isExpired } from '../utils/date';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function ItemListScreen({ navigation, route, items}) {
   const category = route.params?.category || 'Fridge';
@@ -29,8 +30,19 @@ export default function ItemListScreen({ navigation, route, items}) {
                   style={styles.foodImage}
                 />
               ) : (
-                <View style={styles.imagePlaceholder}>
-                  <Text style={styles.placeholderText}>🥗</Text>
+                <View
+                  style={[
+                    styles.imagePlaceholder,
+                    isExpired(item.expiration) && {
+                      backgroundColor: '#FCE8E8',
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name="alert-circle"
+                    size={30}
+                    color={isExpired(item.expiration) ? '#D93030' : '#39764A'}
+                  />
                 </View>
               )}
 
@@ -41,8 +53,18 @@ export default function ItemListScreen({ navigation, route, items}) {
                   Quantity: {item.quantity}
                 </Text>
 
-                <Text style={styles.expiration}>
-                  Expires: {item.expiration}
+                <Text
+                  style={[
+                    styles.expiration,
+                    isExpired(item.expiration) && {
+                      color: '#D93030',
+                      fontWeight: 'bold',
+                    },
+                  ]}
+                >
+                  {isExpired(item.expiration)
+                    ? `EXPIRED - ${item.expiration}`
+                    : `Expires: ${item.expiration}`}
                 </Text>
               </View>
             </View>

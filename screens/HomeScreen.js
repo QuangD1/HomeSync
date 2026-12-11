@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, ScrollView, TouchableOpacity, StyleSheet, Image } from 'react-native';
-import { getExpirationDate } from '../utils/date';
+import { Ionicons } from '@expo/vector-icons';
+import { getExpirationDate, isExpired } from '../utils/date';
 
 export default function HomeScreen({ navigation, items }) {
   const [search, setSearch] = useState('');
@@ -59,8 +60,17 @@ export default function HomeScreen({ navigation, items }) {
                 style={styles.foodImage}
               />
             ) : (
-              <View style={styles.imagePlaceholder}>
-                <Text style={styles.placeholderText}>🥗</Text>
+              <View
+                style={[
+                    styles.imagePlaceholder,
+                    isExpired(item.expiration) && styles.expiredImagePlaceholder,
+                ]}
+              >
+                <Ionicons
+                   name="alert-circle"
+                   size={30}
+                   color={isExpired(item.expiration) ? '#D93030' : '#39764A'}
+                />
               </View>
             )}
 
@@ -71,9 +81,15 @@ export default function HomeScreen({ navigation, items }) {
               </Text>
             </View>
 
-            <Text style={styles.expiration}>
-              {item.expiration}
-            </Text>
+            <View style={styles.expirationContainer}>
+              <Text style={styles.expiration}>
+                {item.expiration}
+              </Text>
+
+              {isExpired(item.expiration) && (
+                <Text style={styles.expiredText}>EXPIRED</Text>
+              )}
+            </View>
           </TouchableOpacity>
         ))}
 
@@ -182,5 +198,17 @@ const styles = StyleSheet.create({
     color: '#777',
     textAlign: 'center',
     marginTop: 20,
+  },
+  expiredImagePlaceholder: {
+    backgroundColor: '#FCE8E8',
+  },
+  expirationContainer: {
+    alignItems: 'flex-end',
+  },
+  expiredText: {
+    color: '#D93030',
+    fontWeight: 'bold',
+    fontSize: 11,
+    marginTop: 5,
   },
 });
